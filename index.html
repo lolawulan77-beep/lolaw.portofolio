@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Turning Data Into Visuals — Portfolio</title>
+  <meta name="description" content="Turning Data Into Visuals — simple, clear and impactful." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- LINK KE FILE CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">TD</div>
+        <div>
+          <div class="brand-title">Turning Data Into Visuals</div>
+          <div class="brand-subtitle">Simple • Clear • Impactful</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div>
+        <h1>Turning data into visuals that are <span class="accent">simple, clear</span>, and impactful</h1>
+        <p class="lead">Saya membantu organisasi dan tim mengubah angka menjadi cerita visual yang mudah dipahami — infografis, dashboard, dan visual laporan yang efektif.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Work with me</a>
+          <a class="btn-outline" href="#projects">See projects</a>
+        </div>
+
+        <div class="hero-cards">
+          <div class="card">
+            <h4>Services</h4>
+            <p>Infographics • Dashboard • Data storytelling • Presentation design</p>
+          </div>
+          <div class="card">
+            <h4>Approach</h4>
+            <p>User-centered, data-first, and visually consistent.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <img src="assets/img/hero-placeholder.jpg" 
+             alt="hero image" 
+             loading="lazy" 
+             srcset="assets/img/hero-placeholder.jpg 800w, assets/img/hero-placeholder.jpg 400w" 
+             sizes="(max-width: 600px) 400px, 800px">
+        <h4>Hi, I’m [Nama Kamu]</h4>
+        <p>Visual designer & data storyteller. I turn complexity into clarity using strong visual hierarchy and deliberate color.</p>
+        <div class="links">
+          <a href="#">Download CV</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="photo card">
+        <img src="assets/img/about-placeholder.jpg" 
+             alt="About photo" 
+             loading="lazy"
+             srcset="assets/img/about-placeholder.jpg 800w, assets/img/about-placeholder.jpg 400w" 
+             sizes="(max-width: 600px) 400px, 800px">
+      </div>
+      <div>
+        <h2>About</h2>
+        <p>Saya membantu tim komunikasi dan riset mengubah data mentah menjadi visual yang komunikatif — dari infografis satu halaman hingga dashboard interaktif. Saya mengutamakan keterbacaan, konsistensi visual, dan adaptasi untuk berbagai platform.</p>
+
+        <h3>Process</h3>
+        <ol>
+          <li>Understand data & audience</li>
+          <li>Sketch layout & select chart types</li>
+          <li>Design visuals and iterate</li>
+          <li>Deliver assets & documentation</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <span class="muted">Selected works</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <img class="project-thumb" src="assets/img/project-1.jpg" alt="Project 1" loading="lazy">
+          <h3>Infographic: City Transport</h3>
+          <p>A one-page infographic that explains modal split and commuter flows.</p>
+        </article>
+
+        <article class="card">
+          <img class="project-thumb" src="assets/img/project-2.jpg" alt="Project 2" loading="lazy">
+          <h3>Annual Report Visuals</h3>
+          <p>Series of charts and visuals used in an annual report to highlight KPIs.</p>
+        </article>
+
+        <article class="card">
+          <img class="project-thumb" src="assets/img/project-3.jpg" alt="Project 3" loading="lazy">
+          <h3>Interactive Dashboard</h3>
+          <p>Prototype dashboard for exploring dataset with filters and highlights.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="card">
+        <h2>Contact</h2>
+        <p>Interested in working together? Send a message.</p>
+        <form id="contactForm" onsubmit="return false;">
+          <input id="name" placeholder="Your name" required>
+          <input id="email" placeholder="Email" type="email" required>
+          <textarea id="message" placeholder="Message" rows="6" required></textarea>
+          <button class="btn" id="sendBtn">Send message</button>
+        </form>
+      </div>
+
+      <aside class="card">
+        <h3>Details</h3>
+        <p>Email: <a href="mailto:you@example.com">you@example.com</a><br>Location: Jakarta, Indonesia</p>
+        <strong>Availability</strong>
+        <p>Freelance / Contract / Part-time</p>
+      </aside>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Your Name</div>
+      <div>Built for editing in VS Code</div>
+    </footer>
+  </div>
+
+  <!-- LINK KE FILE JAVASCRIPT -->
+  <script src="script.js"></script>
+</body>
+</html>
