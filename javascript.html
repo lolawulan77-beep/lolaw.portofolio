@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Dasar</title>
+    <style>
+        h1{
+        
+            color: rgb(28, 49, 54);
+        }
+        button{
+            margin-left: 10%;
+            padding: 10px;
+            background-color: rgb(19, 83, 38);
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="judul">Belajar JavaScript</h1>
+  <p id="output1"></p>
+
+  <button onclick="tampilkanData()">Tampilkan Data</button>
+
+  <script>
+    // Variabel
+    let Nama = "Lola Wulan Dari";
+    let umur = 20;
+    let aktif = true;
+
+    // Fungsi
+    function tampilkanData() {
+      document.getElementById("output1").innerHTML =
+        "Nama: " + Nama + "<br>Umur: " + umur + "<br>Aktif: " + aktif;
+    }
+  </script>
+  <h1 id="judul2">luas dan Panjang</h1>
+  <p id="output2"></p>
+
+  <button onclick="tampilkanluas()">tampilkanluas</button>
+
+  <script>
+    // Variabel
+    let Panjang = 10;
+    let luas= 20;
+    let hasil = 30;
+
+    // Fungsi
+    function tampilkanluas() {
+      document.getElementById("output2").innerHTML =
+        "Panjang: " + Panjang + "<br>Luas: " + luas + "<br>Hasil: " + hasil;
+    }
+  </script>
+</body>
+</html>

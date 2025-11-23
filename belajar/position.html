@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+ <!DOCTYPE html>
+<html>
+<head>
+  <title>Layout dengan Flexbox</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    header, footer {
+      background: navy;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .main {
+      display: flex;
+      min-height: 400px;
+    }
+    nav {
+      flex: 1;
+      background: lightblue;
+      padding: 20px;
+    }
+    article {
+      flex: 3;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+    article  button {
+        margin: 5px;
+        padding: 10px;
+        background-color: rgb(224, 162, 215);
+        color: #f0f0f0;
+        border-radius: 10px;
+    }
+    aside {
+      flex: 1;
+      background: lightgreen;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Website Flexbox</h1>
+  </header>
+  
+  <div class="main">
+    <nav>Menu</nav>
+    <article>
+        
+        <h2>materi pembelajaran</h2>
+    <button onclick="window.location.href='index.html'">pertemuan 1</button>
+    <button onclick="window.location.href='index.html'">pertemuan 2</button>
+    <button onclick="window.location.href='index.html'">pertemuan 3</button>
+    </article>
+    <aside>Sidebar</aside>
+  </div>
+  
+  <footer>
+    &copy; 2025 Website Saya`
+  </footer>
+</body>
+</html>  

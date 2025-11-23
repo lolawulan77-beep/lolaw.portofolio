@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeri Harry Potter</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui, -apple-system, "Segoe UI", Roboto;
+    background:#f5f7fa;
+    color:#222;
+    padding:32px;
+  }
+
+  header{text-align:center;margin-bottom:24px;}
+  h1{
+    font-size:28px;
+    margin-bottom:8px;
+    animation:float 3s ease-in-out infinite;
+  }
+  p.lead{color:#555;margin-bottom:20px;}
+
+  .gallery{
+    display:grid;
+    gap:18px;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    max-width:1100px;
+    margin:0 auto;
+  }
+
+  figure{
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(12,25,40,0.08);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+
+  figure:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 26px rgba(12,25,40,0.12);
+  }
+
+  figure img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:transform .35s ease, filter .35s;
+    cursor:pointer;
+  }
+
+  figure:hover img{
+    transform:scale(1.08) rotate(-2deg);
+    filter:brightness(1.05);
+  }
+
+  figcaption{
+    padding:10px 12px;
+    font-size:14px;
+    text-align:center;
+    background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0.9));
+  }
+
+  /* Modal fullscreen */
+  .lightbox{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+  }
+  .lightbox img{
+    max-width:90%;
+    max-height:80vh;
+    border-radius:10px;
+  }
+
+  /* Tombol navigasi */
+  .nav-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(255,255,255,0.2);
+    border:none;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+    padding:10px 16px;
+    border-radius:50%;
+    user-select:none;
+    transition:background .3s;
+  }
+  .nav-btn:hover{
+    background:rgba(255,255,255,0.4);
+  }
+  .prev{left:40px;}
+  .next{right:40px;}
+
+  /* Tombol kembali */
+  .close-btn{
+    margin-top:20px;
+    padding:10px 18px;
+    background:#4b2d83;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    transition:background .3s;
+  }
+  .close-btn:hover{background:#362063;}
+
+  @keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+    100%{transform:translateY(0)}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Galeri Dunia Harry Potter</h1>
+    <p class="lead">Klik gambar untuk melihat tampilan besar, navigasi kiri–kanan, dan kembali ke halaman utama.</p>
+  </header>
+
+  <section class="gallery" id="gallery">
+    <figure><img src="https://i.ebayimg.com/images/g/C3EAAOSwKXVk9dJk/s-l1600.jpg" alt="Poster Harry Potter 1"></figure>
+    <figure><img src="https://uswalldecor.com/cdn/shop/files/RMK12279M.jpg?v=1695064926" alt="Wallpaper Hogwarts"></figure>
+    <figure><img src="https://media.posterstore.com/site_images/68631b0892c536b9cc92b032_696064572_WB0011-5.jpg" alt="Poster Hogwarts Express"></figure>
+    <figure><img src="https://m.media-amazon.com/images/I/81iSusmHFJL.jpg" alt="Cover Buku Harry Potter"></figure>
+    <figure><img src="https://insighteditions.com/cdn/shop/products/83967-98248-cover_1024x1024.jpg?v=1632956819" alt="Artbook Harry Potter"></figure>
+    <figure><img src="https://insighteditions.com/cdn/shop/products/83967-98249-interior-1_1024x1024.jpg?v=1719059081" alt="Ilustrasi Dunia Sihir"></figure>
+  </section>
+
+  <!-- Lightbox / tampilan besar -->
+  <div class="lightbox" id="lightbox">
+    <button class="nav-btn prev">&#10094;</button>
+    <img id="lightbox-img" src="" alt="">
+    <button class="nav-btn next">&#10095;</button>
+    <button class="close-btn" id="closeBtn">Kembali ke Halaman Utama</button>
+  </div>
+
+<script>
+  const galleryImages = document.querySelectorAll('#gallery img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const closeBtn = document.getElementById('closeBtn');
+  let currentIndex = 0;
+
+  // buka lightbox
+  galleryImages.forEach((img, index) => {
+    img.addEventListener('click', () => {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = img.src;
+      currentIndex = index;
+    });
+  });
+
+  // navigasi kiri kanan
+  document.querySelector('.prev').addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+    lightboxImg.src = galleryImages[currentIndex].src;
+  });
+  document.querySelector('.next').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % galleryImages.length;
+    lightboxImg.src = galleryImages[currentIndex].src;
+  });
+
+  // tombol kembali ke halaman utama
+  closeBtn.addEventListener('click', () => {
+    window.location.href = "index.html"; // otomatis kembali
+  });
+
+  // tekan tombol ESC untuk kembali juga
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') window.location.href = "index.html";
+  });
+</script>
+</body>
+</html>

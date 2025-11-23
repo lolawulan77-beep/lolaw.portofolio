@@ -1,0 +1,19 @@
+.box1 {
+  position: relative;
+  top: 20px;
+  left: 30px;
+}
+
+.box2 {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: navy;
+  color: white;
+}
